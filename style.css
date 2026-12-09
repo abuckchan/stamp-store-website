@@ -680,6 +680,15 @@ footer { background: #0d1b2a; color: #fff; padding: 48px 24px 24px; }
 }
 .product-price { display: flex; align-items: baseline; gap: 6px; }
 .product-price .price-current { font-size: 16px; font-weight: 700; color: var(--green); }
+.product-price .price-request {
+  font-size: 12.5px; font-weight: 700; color: var(--gray-800);
+  letter-spacing: .1px; display: inline-flex; align-items: center; gap: 4px;
+}
+.product-price .price-request::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  background: #25d366; flex: 0 0 auto;
+}
+.price-request { color: var(--gray-800); font-weight: 700; }
 .product-location { font-size: 12px; }
 .product-spec {
   font-size: 11px; color: var(--gray-400);

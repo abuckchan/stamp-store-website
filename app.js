@@ -308,6 +308,25 @@ const PRODUCTS = [
 // ================================================================
 // GET CURRENT PRICE
 // ================================================================
+// ----------------------------------------------------------------
+// PRICE VISIBILITY
+// 价格不公开显示，改为引导客户通过 WhatsApp / Email 询价。
+// 想恢复显示价格时，把 SHOW_PRICES 改回 true 即可（价格数据仍保留在 PRODUCTS 里）。
+// ----------------------------------------------------------------
+const SHOW_PRICES = false;
+const PRICE_PLACEHOLDER = 'Contact for price';
+
+function priceLabel(product, variantIndex) {
+  if (SHOW_PRICES) {
+    const base = parseFloat(getCurrentPrice(product));
+    const set = VARIANT_SETS[product.vs] || VARIANT_SETS['sheets_100_500_1000'];
+    const bi = getPriceBaseIndex(product.vs);
+    const v = set[variantIndex ?? bi] || set[0];
+    return '$' + (base * v.qty / set[bi].qty).toFixed(2);
+  }
+  return PRICE_PLACEHOLDER;
+}
+
 function getCurrentPrice(product) {
   return currentShipLocation === 'cn' ? product.cn.price : product.us.price;
 }
@@ -360,7 +379,7 @@ function renderProducts() {
   document.getElementById('shopCount').textContent = `${filtered.length} products`;
 
   grid.innerHTML = pageProducts.map(p => {
-    const price = getCurrentPrice(p);
+    const priceText = priceLabel(p);
     const locationFlag = currentShipLocation === 'cn' ? '🇨🇳' : '🇺🇸';
     return `
       <div class="product-card" onclick="openModal(${p.id})">
@@ -371,7 +390,7 @@ function renderProducts() {
         <div class="product-info">
           <div class="product-name">${p.name}</div>
           <div class="product-price">
-            <span class="price-current">$${price}</span>
+            <span class="price-current${SHOW_PRICES ? '' : ' price-request'}">${priceText}</span>
             <span class="product-location">${locationFlag}</span>
           </div>
           <div class="product-spec">${((VARIANT_SETS[p.vs] || [])[getPriceBaseIndex(p.vs)] || {}).label || ''}</div>
@@ -492,8 +511,10 @@ function setTheme(t) { currentTheme = t; buildThemeTabs(); buildSidebar(); rende
 function setDenom(d) { currentDenom = d; buildSidebar(); renderProducts(); }
 function setSort(s) { currentSort = s; renderProducts(); }
 function applyPriceFilter() {
-  priceMin = parseFloat(document.getElementById('priceMin').value) || null;
-  priceMax = parseFloat(document.getElementById('priceMax').value) || null;
+  const minEl = document.getElementById('priceMin');
+  const maxEl = document.getElementById('priceMax');
+  priceMin = minEl ? (parseFloat(minEl.value) || null) : null;
+  priceMax = maxEl ? (parseFloat(maxEl.value) || null) : null;
   renderProducts();
 }
 function doSearch() {
@@ -561,7 +582,9 @@ function openModal(id) {
   document.getElementById('modalCat').textContent = (THEME_LABELS[p.theme] || p.theme) + ' Stamp';
   document.getElementById('modalName').textContent = p.name;
   document.getElementById('modalRating').innerHTML = `<span style="color:#666;font-size:14px">${locationText}</span>`;
-  document.getElementById('modalPrice').innerHTML = `<span class="price-current" style="font-size:28px">$${price}</span>`;
+  document.getElementById('modalPrice').innerHTML = SHOW_PRICES
+    ? `<span class="price-current" style="font-size:28px">$${price}</span>`
+    : `<span class="price-request" style="font-size:19px">Contact WhatsApp for price</span>`;
   document.getElementById('modalOriginal').textContent = `SKU: ${sku}`;
   document.getElementById('modalSavings').textContent = '';
   document.getElementById('modalDesc').textContent = p.desc || 'No description available.';
@@ -584,7 +607,7 @@ function openModal(id) {
   const priceOf = v => basePrice * (v.qty / baseQty);
   const qtyEl = document.getElementById('modalQty');
   qtyEl.innerHTML = variants.map((v, i) =>
-    `<option value="${i}"${i === baseIdx ? ' selected' : ''}>${v.label} — $${priceOf(v).toFixed(2)}</option>`
+    `<option value="${i}"${i === baseIdx ? ' selected' : ''}>${v.label}${SHOW_PRICES ? ' — $' + priceOf(v).toFixed(2) : ''}</option>`
   ).join('');
 
   const getSelectedQty = () => {
@@ -614,7 +637,7 @@ Product: ${p.name}
 Package: ${qty.label}
 SKU: ${sku}
 Shipping: ${locationText}
-Price: $${qty.price}
+${SHOW_PRICES ? 'Price: $' + qty.price : 'Price: Please quote'}
 
 Please confirm availability and final price.
 
@@ -631,7 +654,7 @@ Thank you!`);
 📦 ${qty.label}
 🔖 SKU: ${sku}
 🚚 ${locationText}
-💰 $${qty.price}
+${SHOW_PRICES ? '💰 $' + qty.price : '💰 Please send me a quote'}
 
 Could you confirm availability and shipping time? Thanks!`);
     window.open(`https://wa.me/8618059245534?text=${msg}`, '_blank');

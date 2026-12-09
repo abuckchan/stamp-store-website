@@ -642,7 +642,7 @@ ${SHOW_PRICES ? 'Price: $' + qty.price : 'Price: Please quote'}
 Please confirm availability and final price.
 
 Thank you!`);
-    window.open(`mailto:support@stampdealsusa.com?subject=${subj}&body=${body}`);
+    window.open(`mailto:chanboxuan@gmail.com?subject=${subj}&body=${body}`);
   };
 
   // whatsapp button

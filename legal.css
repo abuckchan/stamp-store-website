@@ -1,0 +1,218 @@
+/* ===========================================================
+   Legal / policy pages — shared stylesheet
+   Used by: privacy.html, terms.html, refund.html, shipping.html, faq.html
+   =========================================================== */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0f172a;
+  --mid: #475569;
+  --sub: #94a3b8;
+  --line: #e6e9ef;
+  --bg: #f6f7f9;
+  --brand: #0a4d8c;
+  --green: #0a7d34;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- header ---------- */
+.lp-header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.lp-header-in {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lp-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -.2px;
+}
+.lp-logo i {
+  width: 29px; height: 29px;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 14px;
+}
+.lp-back {
+  font-size: 13px;
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lp-back:hover { text-decoration: underline; }
+
+/* ---------- body ---------- */
+.lp-main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 34px 24px 60px;
+}
+.lp-main h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.lp-updated {
+  font-size: 12.5px;
+  color: var(--sub);
+  margin-bottom: 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.lp-main h2 {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+  margin: 30px 0 9px;
+  padding-top: 4px;
+}
+.lp-main h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 20px 0 6px;
+}
+.lp-main p { margin-bottom: 12px; color: var(--mid); }
+.lp-main ul, .lp-main ol { margin: 0 0 14px 20px; color: var(--mid); }
+.lp-main li { margin-bottom: 6px; }
+.lp-main strong { color: var(--ink); font-weight: 600; }
+.lp-main a { color: var(--brand); }
+
+.lp-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 20px 22px;
+  margin: 22px 0;
+}
+.lp-card h2 { margin-top: 0; }
+.lp-card p:last-child, .lp-card ul:last-child { margin-bottom: 0; }
+
+.lp-note {
+  background: #f0f6fc;
+  border-left: 3px solid var(--brand);
+  border-radius: 0 9px 9px 0;
+  padding: 13px 16px;
+  margin: 16px 0;
+  font-size: 13.8px;
+  color: var(--mid);
+}
+.lp-note strong { color: var(--ink); }
+
+.lp-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 13.8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.lp-table th, .lp-table td {
+  padding: 9px 13px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.lp-table th {
+  background: #f8fafc;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.lp-table tr:last-child td { border-bottom: none; }
+.lp-table td { color: var(--mid); }
+
+/* FAQ */
+.faq-item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 15px 18px;
+  margin-bottom: 10px;
+}
+.faq-q { font-weight: 700; font-size: 14.5px; margin-bottom: 5px; color: var(--ink); }
+.faq-a { font-size: 14px; color: var(--mid); margin: 0; }
+
+/* ---------- contact block ---------- */
+.lp-contact {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 22px;
+  margin-top: 34px;
+}
+.lp-contact h2 { margin: 0 0 6px; font-size: 16px; }
+.lp-contact p { font-size: 13.8px; margin-bottom: 14px; }
+.lp-contact-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 17px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity .15s;
+}
+.lp-btn:hover { opacity: .88; }
+.lp-btn-wa { background: var(--green); color: #fff; }
+.lp-btn-mail { background: #eef4fb; color: var(--brand); }
+
+/* ---------- footer ---------- */
+.lp-footer {
+  background: #fff;
+  border-top: 1px solid var(--line);
+  padding: 26px 24px 36px;
+  font-size: 12.5px;
+  color: var(--sub);
+}
+.lp-footer-in {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.lp-footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.lp-footer-links a { color: var(--mid); text-decoration: none; }
+.lp-footer-links a:hover { color: var(--brand); text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .lp-main { padding: 26px 18px 48px; }
+  .lp-main h1 { font-size: 22px; }
+  .lp-header-in, .lp-footer { padding-left: 18px; padding-right: 18px; }
+  .lp-table { font-size: 13px; }
+  .lp-table th, .lp-table td { padding: 8px 10px; }
+  .lp-footer-in { flex-direction: column; align-items: flex-start; }
+}

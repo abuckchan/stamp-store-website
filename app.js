@@ -74,6 +74,14 @@ const VARIANT_SETS = {
   'sheets_75_375_750': [{ label: '75 Stamps (5 Sheets)', qty: 75 }, { label: '375 Stamps (25 Sheets)', qty: 375 }, { label: '750 Stamps (50 Sheets)', qty: 750 }],
 };
 
+// 起始价（$5 中国仓 / $15 美国仓）默认对应每个模板的第一档，即 5 sheets。
+// 个别模板第一档不足 5 sheets（如小版张 1 Sheet），需显式指定“5 sheets 档”作为定价基准，
+// 保证票价按 5 sheets 起算，而不是按 1 sheet。
+const PRICE_BASE_INDEX = {
+  'sheets_4_8_20': 2   // 20 Stamps (5 Sheets) → $5 / $15
+};
+function getPriceBaseIndex(vs) { return PRICE_BASE_INDEX[vs] ?? 0; }
+
 const PRODUCTS = [
   { id: 1, theme: 'people', denom: 'forever', img: 'images/001.jpg', name: '2025 First-Class Forever Stamp – Betty White', desc: '', vs: 'sheets_100_500_1000', cn: { sku: 'STAMP-25-001-CN', price: '5.00' }, us: { sku: 'STAMP-25-001-US', price: '15.00' } },
   { id: 2, theme: 'holiday', denom: 'forever', img: 'images/002.jpg', name: '2024 First-Class Forever Stamps – Holiday Joy', desc: '', vs: 'sheets_100_500_1000', cn: { sku: 'STAMP-24-003-CN', price: '5.00' }, us: { sku: 'STAMP-24-003-US', price: '15.00' } },
@@ -363,7 +371,7 @@ function renderProducts() {
             <span class="price-current">$${price}</span>
             <span class="product-location">${locationFlag}</span>
           </div>
-          <div class="product-spec">${(VARIANT_SETS[p.vs] || [])[0] ? (VARIANT_SETS[p.vs][0].label) : ''}</div>
+          <div class="product-spec">${((VARIANT_SETS[p.vs] || [])[getPriceBaseIndex(p.vs)] || {}).label || ''}</div>
         </div>
       </div>
     `;
@@ -565,13 +573,15 @@ function openModal(id) {
   document.getElementById('modalSpecs').innerHTML = specsHtml;
 
   // options —— 每个产品用自己的规格模板（张/卷/本，数量各不相同）
+  // 起始价按“5 sheets”档换算（不足 5 sheets 的模板由 PRICE_BASE_INDEX 指定基准档）
   const variants = VARIANT_SETS[p.vs] || VARIANT_SETS['sheets_100_500_1000'];
   const basePrice = parseFloat(getCurrentPrice(p));
-  const baseQty = variants[0].qty;
+  const baseIdx = getPriceBaseIndex(p.vs);
+  const baseQty = variants[baseIdx].qty;
   const priceOf = v => basePrice * (v.qty / baseQty);
   const qtyEl = document.getElementById('modalQty');
   qtyEl.innerHTML = variants.map((v, i) =>
-    `<option value="${i}">${v.label} — $${priceOf(v).toFixed(2)}</option>`
+    `<option value="${i}"${i === baseIdx ? ' selected' : ''}>${v.label} — $${priceOf(v).toFixed(2)}</option>`
   ).join('');
 
   const getSelectedQty = () => {

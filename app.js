@@ -10,6 +10,7 @@ let currentShipLocation = 'cn'; // 'cn' or 'us'
 let currentPage = 1;
 let pageSize = 10;
 let totalProducts = [];
+let searchQuery = '';
 
 // ================================================================
 // THEME LABELS
@@ -102,7 +103,7 @@ const PRODUCTS = [
   { id: 48, theme: 'holiday', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2024-12-17-1.jpg', name: '2022 Kwanzaa Forever First Class Postage Stamps', desc: '', cn: { sku: 'STAMP-22-095-CN', price: '5.00' }, us: { sku: 'STAMP-22-095-US', price: '15.00' } },
   { id: 49, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2024-12-15-1.webp', name: '2023 School Bus stamps', desc: '', cn: { sku: 'STAMP-23-097-CN', price: '5.00' }, us: { sku: 'STAMP-23-097-US', price: '15.00' } },
   { id: 50, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2024-12-12-1.webp', name: '2022 Raven Story Forever First Class Postage Stamps', desc: '', cn: { sku: 'STAMP-22-099-CN', price: '5.00' }, us: { sku: 'STAMP-22-099-US', price: '15.00' } },
-  { id: 51, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2024-12-09-1.jpg', name: "2017-Uncle Sam's Hat Stamp Additional Ounce Postage Stamps", desc: '', cn: { sku: 'STAMP-17-101-CN', price: '5.00' }, us: { sku: 'STAMP-17-101-US', price: '15.00' } },
+  { id: 51, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2024-12-09-1.jpg', name: '2017-Uncle Sam\'s Hat Stamp Additional Ounce Postage Stamps', desc: '', cn: { sku: 'STAMP-17-101-CN', price: '5.00' }, us: { sku: 'STAMP-17-101-US', price: '15.00' } },
   { id: 52, theme: 'commemorative', denom: 'two-oz', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2024-12-07-1.jpg', name: '2017 Celebration Corsage Two Ounce Forever First Class Forever Stamps', desc: '', cn: { sku: 'STAMP-17-103-CN', price: '5.00' }, us: { sku: 'STAMP-17-103-US', price: '15.00' } },
   { id: 53, theme: 'wedding', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2024-12-07.webp', name: '2011 Wedding Roses Commemorative Forever First Class Postage Stamps', desc: '', cn: { sku: 'STAMP-11-105-CN', price: '5.00' }, us: { sku: 'STAMP-11-105-US', price: '15.00' } },
   { id: 54, theme: 'patriotic', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2024-12-01-1.webp', name: '2008 Liberty Bell Forever Stamps', desc: '', cn: { sku: 'STAMP-08-107-CN', price: '5.00' }, us: { sku: 'STAMP-08-107-US', price: '15.00' } },
@@ -111,12 +112,7 @@ const PRODUCTS = [
   { id: 57, theme: 'wedding', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/207acf44dce9c7d20578c78b4e223470.jpg', name: 'Purple Heart Medal 2019 Forever Stamps', desc: '', cn: { sku: 'STAMP-19-113-CN', price: '5.00' }, us: { sku: 'STAMP-19-113-US', price: '15.00' } },
   { id: 58, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1-1-1.webp', name: 'Ruth Bader Ginsburg Forever Stamps', desc: '', cn: { sku: 'STAMP-00-115-CN', price: '5.00' }, us: { sku: 'STAMP-00-115-US', price: '15.00' } },
   { id: 59, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/USA-5619__23133_.jpg', name: 'Ursula K. Le Guin Three Ounce Forever Stamps', desc: '', cn: { sku: 'STAMP-00-117-CN', price: '5.00' }, us: { sku: 'STAMP-00-117-US', price: '15.00' } },
-  { id: 60, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/Group-923.webp', name: 'All Time Low (Price): $1200 Get 10000 Forever Stamps, More Than 100 Styles to Choose', desc: '', cn: { sku: 'STAMP-00-119-CN', price: '5.00' }, us: { sku: 'STAMP-00-119-US', price: '15.00' } },
-  { id: 61, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/Group-926.webp', name: 'Buy More, More Discounts: $888 Get 6000 Forever Stamps', desc: '', cn: { sku: 'STAMP-00-121-CN', price: '5.00' }, us: { sku: 'STAMP-00-121-US', price: '15.00' } },
-  { id: 62, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/Group-933.webp', name: '$489 Get 3000 Forever Stamps, 100+ Styles Available', desc: '', cn: { sku: 'STAMP-00-123-CN', price: '5.00' }, us: { sku: 'STAMP-00-123-US', price: '15.00' } },
-  { id: 63, theme: 'other', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/Group-932.webp', name: 'Special Price: $198 Get 1000 Forever Stamps, Various Styles On Sale', desc: '', cn: { sku: 'STAMP-00-125-CN', price: '5.00' }, us: { sku: 'STAMP-00-125-US', price: '15.00' } },
   { id: 64, theme: 'patriotic', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/Group-939.webp', name: 'Highly Recommended: $149 for 10 Rolls(1000pcs) – 2017/2018/2019/2022 Flag', desc: '', cn: { sku: 'STAMP-17-127-CN', price: '5.00' }, us: { sku: 'STAMP-17-127-US', price: '15.00' } },
-  { id: 65, theme: 'patriotic', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/Group-955.webp', name: 'Limited Time Deal: $89.99 for 5 Rolls(500 Forever Stamps) – 2017/2018/2019/2022 Flag', desc: '', cn: { sku: 'STAMP-17-129-CN', price: '5.00' }, us: { sku: 'STAMP-17-129-US', price: '15.00' } },
   { id: 66, theme: 'popculture', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/aaa.webp', name: 'Lunar New Year: Year of the Dragon Forever Stamps', desc: '', cn: { sku: 'STAMP-00-131-CN', price: '5.00' }, us: { sku: 'STAMP-00-131-US', price: '15.00' } },
   { id: 67, theme: 'wedding', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/aa_x.png', name: 'Love 2024 Forever Stamps', desc: '', cn: { sku: 'STAMP-24-133-CN', price: '5.00' }, us: { sku: 'STAMP-24-133-US', price: '15.00' } },
   { id: 68, theme: 'other', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1-1.webp', name: '2018 Madonna and Child Forever Stamps', desc: '', cn: { sku: 'STAMP-18-135-CN', price: '5.00' }, us: { sku: 'STAMP-18-135-US', price: '15.00' } },
@@ -144,11 +140,11 @@ const PRODUCTS = [
   { id: 90, theme: 'animals', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2B5B32C4-874D-0301-E5FE-DF7E171E319E.webp', name: '2023 Red Fox Wildlife Series, First-Class Rate', desc: '', cn: { sku: 'STAMP-23-179-CN', price: '5.00' }, us: { sku: 'STAMP-23-179-US', price: '15.00' } },
   { id: 91, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/68EC0E3C-82E1-8F92-3BDE-2B1EE977EE66.webp', name: 'Snowy Beauty Forever Stamps', desc: '', cn: { sku: 'STAMP-00-181-CN', price: '5.00' }, us: { sku: 'STAMP-00-181-US', price: '15.00' } },
   { id: 92, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1_.jpg', name: 'Ernest J. Gaines Forever Stamps', desc: '', cn: { sku: 'STAMP-00-183-CN', price: '5.00' }, us: { sku: 'STAMP-00-183-US', price: '15.00' } },
-  { id: 93, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1_.webp', name: "Women's Soccer Forever Stamps", desc: '', cn: { sku: 'STAMP-00-185-CN', price: '5.00' }, us: { sku: 'STAMP-00-185-US', price: '15.00' } },
+  { id: 93, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1_.webp', name: 'Women\'s Soccer Forever Stamps', desc: '', cn: { sku: 'STAMP-00-185-CN', price: '5.00' }, us: { sku: 'STAMP-00-185-US', price: '15.00' } },
   { id: 94, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1_-1.webp', name: 'Pony Cars Forever Stamps', desc: '', cn: { sku: 'STAMP-00-187-CN', price: '5.00' }, us: { sku: 'STAMP-00-187-US', price: '15.00' } },
   { id: 95, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/DBBAD352-47C2-40EE-7280-46DEE9022FBE.webp', name: 'Western Wear Forever Stamps', desc: '', cn: { sku: 'STAMP-00-189-CN', price: '5.00' }, us: { sku: 'STAMP-00-189-US', price: '15.00' } },
   { id: 96, theme: 'science', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/602654AF-40E1-7AA7-5E1B-76910505DD00.webp', name: 'James Webb Space Telescope Forever Stamps', desc: '', cn: { sku: 'STAMP-00-191-CN', price: '5.00' }, us: { sku: 'STAMP-00-191-US', price: '15.00' } },
-  { id: 97, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2B782682-E901-0001-10F1-E6C409B4CBA5.webp', name: "Let's Celebrate! Forever Stamps", desc: '', cn: { sku: 'STAMP-00-193-CN', price: '5.00' }, us: { sku: 'STAMP-00-193-US', price: '15.00' } },
+  { id: 97, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2B782682-E901-0001-10F1-E6C409B4CBA5.webp', name: 'Let\'s Celebrate! Forever Stamps', desc: '', cn: { sku: 'STAMP-00-193-CN', price: '5.00' }, us: { sku: 'STAMP-00-193-US', price: '15.00' } },
   { id: 98, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1-10.webp', name: 'First Moon Landing Forever Forever Stamps', desc: '', cn: { sku: 'STAMP-00-195-CN', price: '5.00' }, us: { sku: 'STAMP-00-195-US', price: '15.00' } },
   { id: 99, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/34AD04A8-AF67-9953-8203-D93E4C8CAEAF.webp', name: 'Endangered Species Forever Stamps', desc: '', cn: { sku: 'STAMP-00-197-CN', price: '5.00' }, us: { sku: 'STAMP-00-197-US', price: '15.00' } },
   { id: 100, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1_2-1.webp', name: 'The Holy Family Forever Stamps', desc: '', cn: { sku: 'STAMP-00-199-CN', price: '5.00' }, us: { sku: 'STAMP-00-199-US', price: '15.00' } },
@@ -156,52 +152,52 @@ const PRODUCTS = [
   { id: 102, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1-11.webp', name: 'Jack-O-Lanterns Forever Stamps', desc: '', cn: { sku: 'STAMP-00-103-CN', price: '5.00' }, us: { sku: 'STAMP-00-103-US', price: '15.00' } },
   { id: 103, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1EA26665-C95B-16E4-2E63-808A49698DAD.webp', name: 'Roy Lichtenstein Forever Stamps', desc: '', cn: { sku: 'STAMP-00-105-CN', price: '5.00' }, us: { sku: 'STAMP-00-105-US', price: '15.00' } },
   { id: 104, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/AC5C9D81-16F6-0605-1743-B92ACED1E665.webp', name: 'Chief Standing Bear Forever Stamps', desc: '', cn: { sku: 'STAMP-00-107-CN', price: '5.00' }, us: { sku: 'STAMP-00-107-US', price: '15.00' } },
-  { id: 105, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/313F6559-F13E-6B36-EC3F-70DCCEB6F022.webp', name: 'Tomie dePaola Forever Stamps', desc: '', cn: { sku: 'STAMP-00-109-CN', price: '5.00' }, us: { sku: 'STAMP-00-109-US', price: '15.00' } },
-  { id: 106, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/70008152-6E75-D223-36B3-0E11DDDF8B9D.webp', name: 'Botanical Art Forever Stamps', desc: '', cn: { sku: 'STAMP-00-111-CN', price: '5.00' }, us: { sku: 'STAMP-00-111-US', price: '15.00' } },
+  { id: 105, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/313F6559-F13E-6B36-EC3F-70DCCEB6F022.webp', name: 'Tomie dePaola Forever Stamps', desc: '', cn: { sku: 'STAMP-00-110-CN', price: '5.00' }, us: { sku: 'STAMP-00-110-US', price: '15.00' } },
+  { id: 106, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/70008152-6E75-D223-36B3-0E11DDDF8B9D.webp', name: 'Botanical Art Forever Stamps', desc: '', cn: { sku: 'STAMP-00-112-CN', price: '5.00' }, us: { sku: 'STAMP-00-112-US', price: '15.00' } },
   { id: 107, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/F32C9A5C-902D-ED43-3F5C-AE1705AA3148.webp', name: 'Railroad Stations Forever Stamps', desc: '', cn: { sku: 'STAMP-00-113-CN', price: '5.00' }, us: { sku: 'STAMP-00-113-US', price: '15.00' } },
-  { id: 108, theme: 'holiday', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/6FBC0C46-B1E3-94D8-CBCB-E717617FB17C.webp', name: 'A Charlie Brown Christmas Forever Stamps', desc: '', cn: { sku: 'STAMP-00-115-CN', price: '5.00' }, us: { sku: 'STAMP-00-115-US', price: '15.00' } },
-  { id: 109, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1-12.webp', name: 'Santa and Sleigh Forever Stamps', desc: '', cn: { sku: 'STAMP-00-117-CN', price: '5.00' }, us: { sku: 'STAMP-00-117-US', price: '15.00' } },
-  { id: 110, theme: 'landmarks', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/CDC3AE64-7449-1DE4-732F-24A53911B610.webp', name: 'National Marine Sanctuaries Forever Stamps', desc: '', cn: { sku: 'STAMP-00-119-CN', price: '5.00' }, us: { sku: 'STAMP-00-119-US', price: '15.00' } },
-  { id: 111, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-1.webp', name: 'The Mighty Mississippi River Forever Stamps', desc: '', cn: { sku: 'STAMP-00-121-CN', price: '5.00' }, us: { sku: 'STAMP-00-121-US', price: '15.00' } },
-  { id: 112, theme: 'landmarks', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1-13.webp', name: '$8.95 Monument Valley Forever Stamps', desc: '', cn: { sku: 'STAMP-00-123-CN', price: '5.00' }, us: { sku: 'STAMP-00-123-US', price: '15.00' } },
-  { id: 113, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/USA-5751.webp', name: '$9.65 Florida Everglades Forever Stamps', desc: '', cn: { sku: 'STAMP-00-125-CN', price: '5.00' }, us: { sku: 'STAMP-00-125-US', price: '15.00' } },
+  { id: 108, theme: 'holiday', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/6FBC0C46-B1E3-94D8-CBCB-E717617FB17C.webp', name: 'A Charlie Brown Christmas Forever Stamps', desc: '', cn: { sku: 'STAMP-00-116-CN', price: '5.00' }, us: { sku: 'STAMP-00-116-US', price: '15.00' } },
+  { id: 109, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1-12.webp', name: 'Santa and Sleigh Forever Stamps', desc: '', cn: { sku: 'STAMP-00-118-CN', price: '5.00' }, us: { sku: 'STAMP-00-118-US', price: '15.00' } },
+  { id: 110, theme: 'landmarks', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/CDC3AE64-7449-1DE4-732F-24A53911B610.webp', name: 'National Marine Sanctuaries Forever Stamps', desc: '', cn: { sku: 'STAMP-00-120-CN', price: '5.00' }, us: { sku: 'STAMP-00-120-US', price: '15.00' } },
+  { id: 111, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-1.webp', name: 'The Mighty Mississippi River Forever Stamps', desc: '', cn: { sku: 'STAMP-00-122-CN', price: '5.00' }, us: { sku: 'STAMP-00-122-US', price: '15.00' } },
+  { id: 112, theme: 'landmarks', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1-13.webp', name: '$8.95 Monument Valley Forever Stamps', desc: '', cn: { sku: 'STAMP-00-124-CN', price: '5.00' }, us: { sku: 'STAMP-00-124-US', price: '15.00' } },
+  { id: 113, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/USA-5751.webp', name: '$9.65 Florida Everglades Forever Stamps', desc: '', cn: { sku: 'STAMP-00-126-CN', price: '5.00' }, us: { sku: 'STAMP-00-126-US', price: '15.00' } },
   { id: 114, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/44742679-2958-5BD2-37B4-9C345CC2E40B.webp', name: 'Elephants Forever Stamps', desc: '', cn: { sku: 'STAMP-00-127-CN', price: '5.00' }, us: { sku: 'STAMP-00-127-US', price: '15.00' } },
   { id: 115, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/BF4A54E6-A2D0-DCC5-FE28-2BA778F8DA7A.webp', name: '$28.75 Great Smoky Mountains Forever Stamps', desc: '', cn: { sku: 'STAMP-00-129-CN', price: '5.00' }, us: { sku: 'STAMP-00-129-US', price: '15.00' } },
   { id: 116, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/9FBE47F7-99B3-E04D-0539-083331B1A0F1.webp', name: '2021 Heritage Breeds Forever Stamps', desc: '', cn: { sku: 'STAMP-21-131-CN', price: '5.00' }, us: { sku: 'STAMP-21-131-US', price: '15.00' } },
   { id: 117, theme: 'other', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/79.jpg', name: 'Virgin and Child Forever Stamps', desc: '', cn: { sku: 'STAMP-00-133-CN', price: '5.00' }, us: { sku: 'STAMP-00-133-US', price: '15.00' } },
   { id: 118, theme: 'holiday', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/0C7F2171-F210-0D9F-3576-5D8FA3316BCB.webp', name: 'Holiday Elves Forever Stamps', desc: '', cn: { sku: 'STAMP-00-135-CN', price: '5.00' }, us: { sku: 'STAMP-00-135-US', price: '15.00' } },
-  { id: 119, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/C1E187D9-DC5B-953E-BC22-64C1067EF298.webp', name: 'Wild and Scenic Rivers Forever Stamps', desc: '', cn: { sku: 'STAMP-00-137-CN', price: '5.00' }, us: { sku: 'STAMP-00-137-US', price: '15.00' } },
-  { id: 120, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/8EAADD86-4D05-3250-FDBF-C74951A427CA.webp', name: 'Save Vanishing Species Forever Stamps', desc: '', cn: { sku: 'STAMP-00-139-CN', price: '5.00' }, us: { sku: 'STAMP-00-139-US', price: '15.00' } },
-  { id: 121, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/C6630A86-5737-63E6-0768-F4FEDB5689CD.webp', name: 'Sun Science Forever Stamps', desc: '', cn: { sku: 'STAMP-00-141-CN', price: '5.00' }, us: { sku: 'STAMP-00-141-US', price: '15.00' } },
+  { id: 119, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/C1E187D9-DC5B-953E-BC22-64C1067EF298.webp', name: 'Wild and Scenic Rivers Forever Stamps', desc: '', cn: { sku: 'STAMP-00-138-CN', price: '5.00' }, us: { sku: 'STAMP-00-138-US', price: '15.00' } },
+  { id: 120, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/8EAADD86-4D05-3250-FDBF-C74951A427CA.webp', name: 'Save Vanishing Species Forever Stamps', desc: '', cn: { sku: 'STAMP-00-140-CN', price: '5.00' }, us: { sku: 'STAMP-00-140-US', price: '15.00' } },
+  { id: 121, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/C6630A86-5737-63E6-0768-F4FEDB5689CD.webp', name: 'Sun Science Forever Stamps', desc: '', cn: { sku: 'STAMP-00-142-CN', price: '5.00' }, us: { sku: 'STAMP-00-142-US', price: '15.00' } },
   { id: 122, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-2.webp', name: '2014 Winter Fun Forever Stamps', desc: '', cn: { sku: 'STAMP-14-143-CN', price: '5.00' }, us: { sku: 'STAMP-14-143-US', price: '15.00' } },
   { id: 123, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2-1-43.webp', name: '2022 Title IX Forever Stamps', desc: '', cn: { sku: 'STAMP-22-145-CN', price: '5.00' }, us: { sku: 'STAMP-22-145-US', price: '15.00' } },
-  { id: 124, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-3.webp', name: 'Thank You Forever Stamps', desc: '', cn: { sku: 'STAMP-00-147-CN', price: '5.00' }, us: { sku: 'STAMP-00-147-US', price: '15.00' } },
+  { id: 124, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-3.webp', name: 'Thank You Forever Stamps', desc: '', cn: { sku: 'STAMP-00-148-CN', price: '5.00' }, us: { sku: 'STAMP-00-148-US', price: '15.00' } },
   { id: 125, theme: 'patriotic', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/3EB7D3BA-3BC0-98E7-EBF4-2075DA6F65F6.webp', name: '2012 Four Flags Forever Forever Stamps', desc: '', cn: { sku: 'STAMP-12-149-CN', price: '5.00' }, us: { sku: 'STAMP-12-149-US', price: '15.00' } },
-  { id: 126, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-5.webp', name: 'Sesame Street Forever Stamps', desc: '', cn: { sku: 'STAMP-00-151-CN', price: '5.00' }, us: { sku: 'STAMP-00-151-US', price: '15.00' } },
-  { id: 127, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-4.webp', name: 'Geometric Snowflakes Forever Stamps', desc: '', cn: { sku: 'STAMP-00-153-CN', price: '5.00' }, us: { sku: 'STAMP-00-153-US', price: '15.00' } },
-  { id: 128, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/5-2.jpg', name: 'Winter Scenes Forever Stamps', desc: '', cn: { sku: 'STAMP-00-155-CN', price: '5.00' }, us: { sku: 'STAMP-00-155-US', price: '15.00' } },
-  { id: 129, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-6.webp', name: 'Neon Celebrate Forever Stamps', desc: '', cn: { sku: 'STAMP-00-157-CN', price: '5.00' }, us: { sku: 'STAMP-00-157-US', price: '15.00' } },
-  { id: 130, theme: 'commemorative', denom: 'other', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/41517B3B-8CB6-5A22-96E2-86BF5B10EE53.webp', name: 'Global: African Daisy Forever Stamps', desc: '', cn: { sku: 'STAMP-00-159-CN', price: '5.00' }, us: { sku: 'STAMP-00-159-US', price: '15.00' } },
-  { id: 131, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/B450444F-90A3-AE77-DCB5-4AD51FD76300.webp', name: 'Diwali Forever Stamps', desc: '', cn: { sku: 'STAMP-00-161-CN', price: '5.00' }, us: { sku: 'STAMP-00-161-US', price: '15.00' } },
-  { id: 132, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/c-13.webp', name: 'Hip Hop Forever Stamps', desc: '', cn: { sku: 'STAMP-00-163-CN', price: '5.00' }, us: { sku: 'STAMP-00-163-US', price: '15.00' } },
-  { id: 133, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/548B5DF4-FD32-1E71-0013-7EC3C15530A9.webp', name: 'Lunar New Year: Year of the Tiger Forever Stamps', desc: '', cn: { sku: 'STAMP-00-165-CN', price: '5.00' }, us: { sku: 'STAMP-00-165-US', price: '15.00' } },
-  { id: 134, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/FA5865E5-A0BF-AE24-16F5-CA48E43AAE85.webp', name: 'Tulips Forever Stamps', desc: '', cn: { sku: 'STAMP-00-167-CN', price: '5.00' }, us: { sku: 'STAMP-00-167-US', price: '15.00' } },
-  { id: 135, theme: 'wedding', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/CAC49D0F-ECE3-7DE0-A30E-15BC2CFF0EC1.webp', name: 'Garden of Love: Strawberry', desc: '', cn: { sku: 'STAMP-00-169-CN', price: '5.00' }, us: { sku: 'STAMP-00-169-US', price: '15.00' } },
-  { id: 136, theme: 'floral', denom: 'two-oz', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/DAD1608C-EA4E-7032-E425-3E38C7AC73AD.webp', name: 'Sunflower Bouquet Forever Stamps Two Ounce', desc: '', cn: { sku: 'STAMP-00-171-CN', price: '5.00' }, us: { sku: 'STAMP-00-171-US', price: '15.00' } },
-  { id: 137, theme: 'landmarks', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/464CA94D-8769-C773-EBC4-8358A5BFFE1C.webp', name: 'Mid Atlantic Lighthouses Forever Stamps', desc: '', cn: { sku: 'STAMP-00-173-CN', price: '5.00' }, us: { sku: 'STAMP-00-173-US', price: '15.00' } },
+  { id: 126, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-5.webp', name: 'Sesame Street Forever Stamps', desc: '', cn: { sku: 'STAMP-00-152-CN', price: '5.00' }, us: { sku: 'STAMP-00-152-US', price: '15.00' } },
+  { id: 127, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-4.webp', name: 'Geometric Snowflakes Forever Stamps', desc: '', cn: { sku: 'STAMP-00-154-CN', price: '5.00' }, us: { sku: 'STAMP-00-154-US', price: '15.00' } },
+  { id: 128, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/5-2.jpg', name: 'Winter Scenes Forever Stamps', desc: '', cn: { sku: 'STAMP-00-156-CN', price: '5.00' }, us: { sku: 'STAMP-00-156-US', price: '15.00' } },
+  { id: 129, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-6.webp', name: 'Neon Celebrate Forever Stamps', desc: '', cn: { sku: 'STAMP-00-158-CN', price: '5.00' }, us: { sku: 'STAMP-00-158-US', price: '15.00' } },
+  { id: 130, theme: 'commemorative', denom: 'other', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/41517B3B-8CB6-5A22-96E2-86BF5B10EE53.webp', name: 'Global: African Daisy Forever Stamps', desc: '', cn: { sku: 'STAMP-00-160-CN', price: '5.00' }, us: { sku: 'STAMP-00-160-US', price: '15.00' } },
+  { id: 131, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/B450444F-90A3-AE77-DCB5-4AD51FD76300.webp', name: 'Diwali Forever Stamps', desc: '', cn: { sku: 'STAMP-00-162-CN', price: '5.00' }, us: { sku: 'STAMP-00-162-US', price: '15.00' } },
+  { id: 132, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/c-13.webp', name: 'Hip Hop Forever Stamps', desc: '', cn: { sku: 'STAMP-00-164-CN', price: '5.00' }, us: { sku: 'STAMP-00-164-US', price: '15.00' } },
+  { id: 133, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/548B5DF4-FD32-1E71-0013-7EC3C15530A9.webp', name: 'Lunar New Year: Year of the Tiger Forever Stamps', desc: '', cn: { sku: 'STAMP-00-166-CN', price: '5.00' }, us: { sku: 'STAMP-00-166-US', price: '15.00' } },
+  { id: 134, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/FA5865E5-A0BF-AE24-16F5-CA48E43AAE85.webp', name: 'Tulips Forever Stamps', desc: '', cn: { sku: 'STAMP-00-168-CN', price: '5.00' }, us: { sku: 'STAMP-00-168-US', price: '15.00' } },
+  { id: 135, theme: 'wedding', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/CAC49D0F-ECE3-7DE0-A30E-15BC2CFF0EC1.webp', name: 'Garden of Love: Strawberry', desc: '', cn: { sku: 'STAMP-00-170-CN', price: '5.00' }, us: { sku: 'STAMP-00-170-US', price: '15.00' } },
+  { id: 136, theme: 'floral', denom: 'two-oz', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/DAD1608C-EA4E-7032-E425-3E38C7AC73AD.webp', name: 'Sunflower Bouquet Forever Stamps Two Ounce', desc: '', cn: { sku: 'STAMP-00-172-CN', price: '5.00' }, us: { sku: 'STAMP-00-172-US', price: '15.00' } },
+  { id: 137, theme: 'landmarks', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/464CA94D-8769-C773-EBC4-8358A5BFFE1C.webp', name: 'Mid Atlantic Lighthouses Forever Stamps', desc: '', cn: { sku: 'STAMP-00-174-CN', price: '5.00' }, us: { sku: 'STAMP-00-174-US', price: '15.00' } },
   { id: 138, theme: 'patriotic', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-7.webp', name: 'U.S. Flag Coil 2023 Forever Stamps', desc: '', cn: { sku: 'STAMP-23-175-CN', price: '5.00' }, us: { sku: 'STAMP-23-175-US', price: '15.00' } },
-  { id: 139, theme: 'patriotic', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1-16.webp', name: 'U.S. Flag 2023 Forever Stamps', desc: '', cn: { sku: 'STAMP-23-177-CN', price: '5.00' }, us: { sku: 'STAMP-23-177-US', price: '15.00' } },
+  { id: 139, theme: 'patriotic', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1-16.webp', name: 'U.S. Flag 2023 Forever Stamps', desc: '', cn: { sku: 'STAMP-23-178-CN', price: '5.00' }, us: { sku: 'STAMP-23-178-US', price: '15.00' } },
   { id: 140, theme: 'popculture', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/FCE2E6D7-E34A-CD0B-27B3-8BCB76DB2300.webp', name: 'Backyard Games Forever Stamps', desc: '', cn: { sku: 'STAMP-00-179-CN', price: '5.00' }, us: { sku: 'STAMP-00-179-US', price: '15.00' } },
-  { id: 141, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/81LLWgOkMCL._AC_SX679_.jpg', name: 'Bonsai Trees Forever Stamps', desc: '', cn: { sku: 'STAMP-00-181-CN', price: '5.00' }, us: { sku: 'STAMP-00-181-US', price: '15.00' } },
-  { id: 142, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/595B8D96-7FF5-FEB7-5443-1D22AC6F4903-1.webp', name: 'Mountain Flora Forever Stamps', desc: '', cn: { sku: 'STAMP-00-183-CN', price: '5.00' }, us: { sku: 'STAMP-00-183-US', price: '15.00' } },
-  { id: 143, theme: 'floral', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1.jpg', name: 'Flowers from the Garden Forever Stamps', desc: '', cn: { sku: 'STAMP-00-185-CN', price: '5.00' }, us: { sku: 'STAMP-00-185-US', price: '15.00' } },
-  { id: 144, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-9.webp', name: 'Bugs Bunny Rabbit Forever Stamps', desc: '', cn: { sku: 'STAMP-00-187-CN', price: '5.00' }, us: { sku: 'STAMP-00-187-US', price: '15.00' } },
-  { id: 145, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/CB126444-DB93-455D-8D69-CCC624906AC0.webp', name: 'Rudolph the Red-Nosed Reindeer Forever Stamps', desc: '', cn: { sku: 'STAMP-00-189-CN', price: '5.00' }, us: { sku: 'STAMP-00-189-US', price: '15.00' } },
-  { id: 146, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/D98BCCDD-EE6E-43D0-92E1-EDE8B1461C03.webp', name: 'Tulip Blossoms Forever Stamps', desc: '', cn: { sku: 'STAMP-00-191-CN', price: '5.00' }, us: { sku: 'STAMP-00-191-US', price: '15.00' } },
-  { id: 147, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-10.webp', name: 'Lunar New Year: Year Of The Ox', desc: '', cn: { sku: 'STAMP-00-193-CN', price: '5.00' }, us: { sku: 'STAMP-00-193-US', price: '15.00' } },
-  { id: 148, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2B6CD5D9-0D81-B8A8-7E2A-7A25D2275FE9.webp', name: 'Go Beyond: Buzz Lightyear', desc: '', cn: { sku: 'STAMP-00-195-CN', price: '5.00' }, us: { sku: 'STAMP-00-195-US', price: '15.00' } },
-  { id: 149, theme: 'science', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-11.webp', name: 'Star Wars Droids Forever Stamps', desc: '', cn: { sku: 'STAMP-00-197-CN', price: '5.00' }, us: { sku: 'STAMP-00-197-US', price: '15.00' } },
-  { id: 150, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-14.webp', name: 'Fruits & Vegetables Forever Stamps', desc: '', cn: { sku: 'STAMP-00-199-CN', price: '5.00' }, us: { sku: 'STAMP-00-199-US', price: '15.00' } },
+  { id: 141, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/81LLWgOkMCL._AC_SX679_.jpg', name: 'Bonsai Trees Forever Stamps', desc: '', cn: { sku: 'STAMP-00-182-CN', price: '5.00' }, us: { sku: 'STAMP-00-182-US', price: '15.00' } },
+  { id: 142, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/595B8D96-7FF5-FEB7-5443-1D22AC6F4903-1.webp', name: 'Mountain Flora Forever Stamps', desc: '', cn: { sku: 'STAMP-00-184-CN', price: '5.00' }, us: { sku: 'STAMP-00-184-US', price: '15.00' } },
+  { id: 143, theme: 'floral', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/1.jpg', name: 'Flowers from the Garden Forever Stamps', desc: '', cn: { sku: 'STAMP-00-186-CN', price: '5.00' }, us: { sku: 'STAMP-00-186-US', price: '15.00' } },
+  { id: 144, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-9.webp', name: 'Bugs Bunny Rabbit Forever Stamps', desc: '', cn: { sku: 'STAMP-00-188-CN', price: '5.00' }, us: { sku: 'STAMP-00-188-US', price: '15.00' } },
+  { id: 145, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/CB126444-DB93-455D-8D69-CCC624906AC0.webp', name: 'Rudolph the Red-Nosed Reindeer Forever Stamps', desc: '', cn: { sku: 'STAMP-00-190-CN', price: '5.00' }, us: { sku: 'STAMP-00-190-US', price: '15.00' } },
+  { id: 146, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/D98BCCDD-EE6E-43D0-92E1-EDE8B1461C03.webp', name: 'Tulip Blossoms Forever Stamps', desc: '', cn: { sku: 'STAMP-00-192-CN', price: '5.00' }, us: { sku: 'STAMP-00-192-US', price: '15.00' } },
+  { id: 147, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-10.webp', name: 'Lunar New Year: Year Of The Ox', desc: '', cn: { sku: 'STAMP-00-194-CN', price: '5.00' }, us: { sku: 'STAMP-00-194-US', price: '15.00' } },
+  { id: 148, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2B6CD5D9-0D81-B8A8-7E2A-7A25D2275FE9.webp', name: 'Go Beyond: Buzz Lightyear', desc: '', cn: { sku: 'STAMP-00-196-CN', price: '5.00' }, us: { sku: 'STAMP-00-196-US', price: '15.00' } },
+  { id: 149, theme: 'science', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-11.webp', name: 'Star Wars Droids Forever Stamps', desc: '', cn: { sku: 'STAMP-00-198-CN', price: '5.00' }, us: { sku: 'STAMP-00-198-US', price: '15.00' } },
+  { id: 150, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-14.webp', name: 'Fruits & Vegetables Forever Stamps', desc: '', cn: { sku: 'STAMP-00-200-CN', price: '5.00' }, us: { sku: 'STAMP-00-200-US', price: '15.00' } },
   { id: 151, theme: 'animals', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-13.webp', name: 'Songbirds in Snow Forever Stamps', desc: '', cn: { sku: 'STAMP-00-201-CN', price: '5.00' }, us: { sku: 'STAMP-00-201-US', price: '15.00' } },
   { id: 152, theme: 'wedding', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a-12.webp', name: 'Love Flourishes Forever Stamps', desc: '', cn: { sku: 'STAMP-00-203-CN', price: '5.00' }, us: { sku: 'STAMP-00-203-US', price: '15.00' } },
   { id: 153, theme: 'animals', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/45646.webp', name: 'Birds in Winter Forever Stamps', desc: '', cn: { sku: 'STAMP-00-205-CN', price: '5.00' }, us: { sku: 'STAMP-00-205-US', price: '15.00' } },
@@ -250,9 +246,31 @@ const PRODUCTS = [
   { id: 196, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/40428C41-A6A2-0585-0B98-4F6D3C681E03.webp', name: 'Earth Day Forever Stamps', desc: '', cn: { sku: 'STAMP-00-295-CN', price: '5.00' }, us: { sku: 'STAMP-00-295-US', price: '15.00' } },
   { id: 197, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/5_.jpg', name: 'Drug Free USA Forever Stamps', desc: '', cn: { sku: 'STAMP-00-297-CN', price: '5.00' }, us: { sku: 'STAMP-00-297-US', price: '15.00' } },
   { id: 198, theme: 'wedding', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/amd14-395e1.jpg', name: 'Love Forever Stamps 2021', desc: '', cn: { sku: 'STAMP-21-299-CN', price: '5.00' }, us: { sku: 'STAMP-21-299-US', price: '15.00' } },
-  { id: 199, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a07qt-ppdjd.jpg', name: 'Garden Beauty Forever Stamps', desc: '', cn: { sku: 'STAMP-00-201-CN', price: '5.00' }, us: { sku: 'STAMP-00-201-US', price: '15.00' } },
-  { id: 200, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/USA-5569-72__24421.jpg', name: 'Espresso Drinks Forever Stamps', desc: '', cn: { sku: 'STAMP-00-203-CN', price: '5.00' }, us: { sku: 'STAMP-00-203-US', price: '15.00' } },
-  { id: 201, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2176520D-F158-3A23-E811-3CE0D3C23097.jpg', name: 'A Visit From St.Nick Forever Stamps', desc: '', cn: { sku: 'STAMP-00-205-CN', price: '5.00' }, us: { sku: 'STAMP-00-205-US', price: '15.00' } }
+  { id: 199, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/a07qt-ppdjd.jpg', name: 'Garden Beauty Forever Stamps', desc: '', cn: { sku: 'STAMP-00-202-CN', price: '5.00' }, us: { sku: 'STAMP-00-202-US', price: '15.00' } },
+  { id: 200, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/USA-5569-72__24421.jpg', name: 'Espresso Drinks Forever Stamps', desc: '', cn: { sku: 'STAMP-00-204-CN', price: '5.00' }, us: { sku: 'STAMP-00-204-US', price: '15.00' } },
+  { id: 201, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2025/02/2176520D-F158-3A23-E811-3CE0D3C23097.jpg', name: 'A Visit From St.Nick Forever Stamps', desc: '', cn: { sku: 'STAMP-00-206-CN', price: '5.00' }, us: { sku: 'STAMP-00-206-US', price: '15.00' } },
+  { id: 202, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST25-AC9-2.webp', name: '2025 250 Years of Delivering – USPS Anniversary Commemorative Issue Forever Stamps', desc: '', cn: { sku: 'STAMP-26-202-CN', price: '5.00' }, us: { sku: 'STAMP-26-202-US', price: '15.00' } },
+  { id: 203, theme: 'sports', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST26-AA3-1.webp', name: '2026 North American Soccer – Sports Theme Forever Stamps', desc: '', cn: { sku: 'STAMP-26-203-CN', price: '5.00' }, us: { sku: 'STAMP-26-203-US', price: '15.00' } },
+  { id: 204, theme: 'patriotic', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST26-A2-1.webp', name: '2026 U.S. Flag – 250th Anniversary Forever Stamps', desc: '', cn: { sku: 'STAMP-26-204-CN', price: '5.00' }, us: { sku: 'STAMP-26-204-US', price: '15.00' } },
+  { id: 205, theme: 'animals', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST26-AA2-1.webp', name: '2026 Bald Eagle: Hatchling to Adult – Nature Series Forever Stamps', desc: '', cn: { sku: 'STAMP-26-205-CN', price: '5.00' }, us: { sku: 'STAMP-26-205-US', price: '15.00' } },
+  { id: 206, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST26-AA1-1.webp', name: '2026 Route 66 – Centennial Commemorative Forever Stamps', desc: '', cn: { sku: 'STAMP-26-206-CN', price: '5.00' }, us: { sku: 'STAMP-26-206-US', price: '15.00' } },
+  { id: 207, theme: 'holiday', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST26-AA0-1.webp', name: '2026 A Day at the Beach – Seasonal Celebration Forever Stamps', desc: '', cn: { sku: 'STAMP-26-207-CN', price: '5.00' }, us: { sku: 'STAMP-26-207-US', price: '15.00' } },
+  { id: 208, theme: 'holiday', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST26-A9-1.webp', name: '2026 Happy Birthday – Celebration Greeting Forever Stamps', desc: '', cn: { sku: 'STAMP-26-208-CN', price: '5.00' }, us: { sku: 'STAMP-26-208-US', price: '15.00' } },
+  { id: 209, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST26-A8-5.webp', name: '2026 Lowriders – Custom Car Culture Forever Stamps', desc: '', cn: { sku: 'STAMP-26-209-CN', price: '5.00' }, us: { sku: 'STAMP-26-209-US', price: '15.00' } },
+  { id: 210, theme: 'floral', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST26-A7-1.webp', name: '2026 Sunflowers – Floral Collection Forever Stamps', desc: '', cn: { sku: 'STAMP-26-210-CN', price: '5.00' }, us: { sku: 'STAMP-26-210-US', price: '15.00' } },
+  { id: 211, theme: 'people', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST26-A6-1.webp', name: '2026 Bruce Lee – Martial Arts Legend Forever Stamps', desc: '', cn: { sku: 'STAMP-26-211-CN', price: '5.00' }, us: { sku: 'STAMP-26-211-US', price: '15.00' } },
+  { id: 212, theme: 'wedding', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST26-A5-1.webp', name: '2026 Love – Wedding Invitation Forever Stamps', desc: '', cn: { sku: 'STAMP-26-212-CN', price: '5.00' }, us: { sku: 'STAMP-26-212-US', price: '15.00' } },
+  { id: 213, theme: 'animals', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST25-AC8-1.webp', name: '2025 Winter Scenes – Seasonal Celebration Forever Stamps', desc: '', cn: { sku: 'STAMP-26-213-CN', price: '5.00' }, us: { sku: 'STAMP-26-213-US', price: '15.00' } },
+  { id: 214, theme: 'kids', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/ST25-AC7-1.webp', name: '2025 SpongeBob SquarePants – Animated TV Series Forever Stamps', desc: '', cn: { sku: 'STAMP-26-214-CN', price: '5.00' }, us: { sku: 'STAMP-26-214-US', price: '15.00' } },
+  { id: 215, theme: 'patriotic', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/wm1.jpg', name: '2025 Marine Corps – 250 Years of Service, Honor & Service Forever Stamps', desc: '', cn: { sku: 'STAMP-26-215-CN', price: '5.00' }, us: { sku: 'STAMP-26-215-US', price: '15.00' } },
+  { id: 216, theme: 'commemorative', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/eq1.jpg', name: '2025 Navy – 250 Years of Service, Honor & Service Forever Stamps', desc: '', cn: { sku: 'STAMP-26-216-CN', price: '5.00' }, us: { sku: 'STAMP-26-216-US', price: '15.00' } },
+  { id: 217, theme: 'animals', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/wz4.jpg', name: '2025 Baby Wild Animals – Nature Series Forever Stamps', desc: '', cn: { sku: 'STAMP-26-217-CN', price: '5.00' }, us: { sku: 'STAMP-26-217-US', price: '15.00' } },
+  { id: 218, theme: 'floral', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/wv4.jpg', name: '2025 Dahlias – Floral Collection Forever Stamps', desc: '', cn: { sku: 'STAMP-26-218-CN', price: '5.00' }, us: { sku: 'STAMP-26-218-US', price: '15.00' } },
+  { id: 219, theme: 'sports', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/wb1.jpg', name: '2025 Freshwater Fishing Lures – Outdoor Recreation Forever Stamps', desc: '', cn: { sku: 'STAMP-26-219-CN', price: '5.00' }, us: { sku: 'STAMP-26-219-US', price: '15.00' } },
+  { id: 220, theme: 'floral', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/EU2.jpg', name: '2025 Compass Rose – International Mailing Forever Stamps', desc: '', cn: { sku: 'STAMP-26-220-CN', price: '5.00' }, us: { sku: 'STAMP-26-220-US', price: '15.00' } },
+  { id: 221, theme: 'wedding', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/WD2.jpg', name: '2025 Love – Keith Haring Heart Design, Wedding Invitation Forever Stamps', desc: '', cn: { sku: 'STAMP-26-221-CN', price: '5.00' }, us: { sku: 'STAMP-26-221-US', price: '15.00' } },
+  { id: 222, theme: 'holiday', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/rd1.jpg', name: '2024 Hanukkah – Holiday Celebration Forever Stamps', desc: '', cn: { sku: 'STAMP-26-222-CN', price: '5.00' }, us: { sku: 'STAMP-26-222-US', price: '15.00' } },
+  { id: 223, theme: 'holiday', denom: 'forever', img: 'https://discountstampdeal.com/wp-content/uploads/2026/10/rg2.jpg', name: '2024 Holiday Snowflake – Winter Celebration Forever Stamps', desc: '', cn: { sku: 'STAMP-26-223-CN', price: '5.00' }, us: { sku: 'STAMP-26-223-US', price: '15.00' } }
 ];
 
 // ================================================================
@@ -271,17 +289,23 @@ function getCurrentSku(product) {
 // ================================================================
 function renderProducts() {
   const grid = document.getElementById('productGrid');
+  const q = (searchQuery || '').trim().toLowerCase();
   let filtered = PRODUCTS.filter(p => {
     if (currentTheme !== 'all' && p.theme !== currentTheme) return false;
     if (currentDenom !== 'all' && p.denom !== currentDenom) return false;
     const price = parseFloat(getCurrentPrice(p));
     if (priceMin && price < priceMin) return false;
     if (priceMax && price > priceMax) return false;
+    if (q && !(
+      p.name.toLowerCase().includes(q) ||
+      (THEME_LABELS[p.theme] || p.theme).toLowerCase().includes(q) ||
+      p.denom.toLowerCase().includes(q)
+    )) return false;
     return true;
   });
 
   // sort
-  if (currentSort === 'rating') filtered.sort((a,b) => (b.rating||0) - (a.rating||0));
+  if (currentSort === 'name-asc') filtered.sort((a,b) => a.name.localeCompare(b.name));
   else if (currentSort === 'price-asc') filtered.sort((a,b) => parseFloat(getCurrentPrice(a)) - parseFloat(getCurrentPrice(b)));
   else if (currentSort === 'price-desc') filtered.sort((a,b) => parseFloat(getCurrentPrice(b)) - parseFloat(getCurrentPrice(a)));
   else if (currentSort === 'newest') filtered.sort((a,b) => b.id - a.id);
@@ -440,12 +464,9 @@ function applyPriceFilter() {
   renderProducts();
 }
 function doSearch() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  const cards = document.querySelectorAll('.product-card');
-  cards.forEach(c => {
-    const name = c.querySelector('.product-name').textContent.toLowerCase();
-    c.style.display = name.includes(q) ? '' : 'none';
-  });
+  searchQuery = document.getElementById('searchInput').value || '';
+  currentPage = 1;
+  renderProducts();
 }
 
 // ================================================================
@@ -523,11 +544,18 @@ function openModal(id) {
 
   // options
   const options = ['100 Pcs (5 Sheets)', '500 Pcs (25 Sheets)', '1,000 Pcs (50 Sheets)'];
+  const multipliers = [1, 5, 10];
+  const basePrice = parseFloat(getCurrentPrice(p));
   const qtyEl = document.getElementById('modalQty');
   qtyEl.innerHTML = options.map((opt, i) => {
-    const p = parseFloat(getCurrentPrice(p)) * (i === 0 ? 1 : i === 1 ? 5 : 10);
-    return `<option value="${i}">${opt} — $${(p * (i===0?1:i===1?5:10)).toFixed(2)}</option>`;
+    const optionPrice = basePrice * multipliers[i];
+    return `<option value="${i}">${opt} — $${optionPrice.toFixed(2)}</option>`;
   }).join('');
+
+  const getSelectedQty = () => {
+    const i = parseInt(qtyEl.value, 10) || 0;
+    return { label: options[i], price: (basePrice * multipliers[i]).toFixed(2) };
+  };
 
   // image
   document.getElementById('modalImg').innerHTML =
@@ -540,15 +568,17 @@ function openModal(id) {
 
   // email button
   document.getElementById('modalEmailBtn').onclick = () => {
+    const qty = getSelectedQty();
     const subj = encodeURIComponent(`Order Inquiry: ${p.name}`);
     const body = encodeURIComponent(`Hi,
 
 I'd like to order:
 
 Product: ${p.name}
+Package: ${qty.label}
 SKU: ${sku}
 Shipping: ${locationText}
-Price: $${price}
+Price: $${qty.price}
 
 Please confirm availability and final price.
 
@@ -558,15 +588,17 @@ Thank you!`);
 
   // whatsapp button
   document.getElementById('modalWaBtn').onclick = () => {
+    const qty = getSelectedQty();
     const msg = encodeURIComponent(`Hi! I'd like to order:
 
 📮 ${p.name}
-📦 SKU: ${sku}
+📦 ${qty.label}
+🔖 SKU: ${sku}
 🚚 ${locationText}
-💰 $${price}
+💰 $${qty.price}
 
 Could you confirm availability and shipping time? Thanks!`);
-    window.open(`https://wa.me/1XXXXXXXXXX?text=${msg}`, '_blank');
+    window.open(`https://wa.me/8618059245534?text=${msg}`, '_blank');
   };
 
   document.getElementById('modalOverlay').classList.add('open');
